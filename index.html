@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercícios de Eletricidade</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f0f2f5;
+    padding:120px 20px 90px 20px;
+    color:#222;
+    user-select:none;
+}
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#0b5394;
+    color:white;
+    padding:20px;
+    text-align:center;
+    z-index:999;
+    box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+
+header h1{
+    font-size:30px;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#134f5c;
+    margin-bottom:15px;
+}
+
+.questao{
+    background:#eef4ff;
+    border-left:6px solid #0b5394;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.5;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#0b5394;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#073763;
+}
+
+.info{
+    background:#fff4cc;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.resistor-box,
+.circuito-box{
+    background:#fafafa;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:25px;
+}
+
+svg{
+    width:100%;
+    max-width:1100px;
+    display:block;
+    margin:auto;
+}
+
+footer{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#0b5394;
+    color:white;
+    text-align:center;
+    padding:12px;
+    font-size:14px;
+    font-weight:bold;
+    z-index:999;
+}
+
+/* TEXTO SVG */
+
+svg text{
+    font-size:18px;
+    font-weight:bold;
+    fill:#000;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>EXERCÍCIOS DE ELETRICIDADE BÁSICA</h1>
+</header>
+
+<div class="container">
+
+<div class="info">
+Resolva os exercícios utilizando a Lei de Ohm e calcule as resistências equivalentes dos circuitos.
+</div>
+
+<!-- QUESTÕES -->
+
+<div class="card">
+
+<h2>Questões de Lei de Ohm</h2>
+
+<button onclick="proximaQuestao()">
+Liberar Próxima Questão
+</button>
+
+<div id="questoes"></div>
+
+</div>
+
+<!-- RESISTORES -->
+
+<div class="card">
+
+<h2>Código de Cores dos Resistores</h2>
+
+<div id="resistores"></div>
+
+</div>
+
+<!-- CIRCUITOS -->
+
+<div class="card">
+
+<h2>Circuitos Série, Paralelo e Mistos</h2>
+
+<div id="circuitos"></div>
+
+</div>
+
+</div>
+
+<footer>
+JÉFFERSON AZEVEDO &copy;
+</footer>
+
+<script>
+
+// ==============================
+// BLOQUEIOS
+// ==============================
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.addEventListener('copy', e => e.preventDefault());
+
+document.addEventListener('cut', e => e.preventDefault());
+
+document.addEventListener('paste', e => e.preventDefault());
+
+// ==============================
+// QUESTÕES
+// ==============================
+
+const questoesBase = [
+
+"Um circuito possui tensão de 24V e resistência de 6Ω. Calcule a corrente elétrica.",
+
+"Um resistor de 40Ω é ligado em uma fonte de 120V. Determine a corrente.",
+
+"Uma lâmpada opera em 127V e consome corrente de 2A. Determine a resistência.",
+
+"Um circuito possui corrente de 5A e resistência de 12Ω. Determine a tensão.",
+
+"Calcule a corrente elétrica de um resistor de 25Ω ligado em 100V.",
+
+"Um equipamento funciona em 220V e consome 10A. Determine a resistência.",
+
+"Uma bateria fornece 48V para um circuito de 8Ω. Calcule a corrente elétrica.",
+
+"Um resistor possui resistência de 15Ω e corrente de 4A. Determine a tensão elétrica.",
+
+"Calcule a resistência de um circuito alimentado por 90V com corrente de 3A.",
+
+"Um circuito apresenta tensão de 60V e resistência de 20Ω. Determine a corrente."
+
+];
+
+const divQuestoes = document.getElementById('questoes');
+
+let indiceQuestao = 0;
+
+function proximaQuestao(){
+
+    if(indiceQuestao >= questoesBase.length){
+
+        alert("Todas as questões já foram exibidas.");
+        return;
+
+    }
+
+    divQuestoes.innerHTML = `
+
+    <div class="questao">
+
+    <strong>${indiceQuestao + 1}.</strong>
+
+    ${questoesBase[indiceQuestao]}
+
+    </div>
+
+    `;
+
+    indiceQuestao++;
+
+}
+
+proximaQuestao();
+
+// ==============================
+// RESISTORES
+// ==============================
+
+const resistores = [
+
+['Marrom','Preto','Vermelho','Dourado','brown','black','red','gold'],
+['Vermelho','Violeta','Laranja','Dourado','red','violet','orange','gold'],
+['Amarelo','Violeta','Marrom','Dourado','yellow','violet','brown','gold'],
+['Verde','Azul','Vermelho','Dourado','green','blue','red','gold'],
+['Azul','Cinza','Laranja','Dourado','blue','gray','orange','gold']
+
+];
+
+const resistoresDiv = document.getElementById('resistores');
+
+resistores.forEach((c, i)=>{
+
+resistoresDiv.innerHTML += `
+
+<div class="resistor-box">
+
+<p>
+
+<strong>Resistor ${i+1}</strong><br><br>
+
+Faixas:
+${c[0]}, ${c[1]}, ${c[2]} e ${c[3]}
+
+</p>
+
+<svg height="120" viewBox="0 0 500 120">
+
+<line x1="0" y1="60" x2="120" y2="60"
+stroke="black" stroke-width="6"/>
+
+<line x1="380" y1="60" x2="500" y2="60"
+stroke="black" stroke-width="6"/>
+
+<rect x="120" y="25" width="260" height="70"
+rx="20"
+fill="#d9b38c"
+stroke="black"
+stroke-width="3"/>
+
+<rect x="150" y="25" width="20" height="70"
+fill="${c[4]}"/>
+
+<rect x="210" y="25" width="20" height="70"
+fill="${c[5]}"/>
+
+<rect x="270" y="25" width="20" height="70"
+fill="${c[6]}"/>
+
+<rect x="330" y="25" width="20" height="70"
+fill="${c[7]}"/>
+
+</svg>
+
+</div>
+
+`;
+
+});
+
+// ==============================
+// CIRCUITOS
+// ==============================
+
+const circuitosDiv = document.getElementById('circuitos');
+
+// ==============================
+// CIRCUITO SÉRIE
+// ==============================
+
+function circuitoSerie(id, resistores){
+
+let elementos = "";
+let x = 50;
+
+resistores.forEach(r => {
+
+elementos += `
+
+<line x1="${x}" y1="80" x2="${x+40}" y2="80"
+stroke="black" stroke-width="4"/>
+
+<rect x="${x+40}" y="55" width="80" height="50"
+fill="white"
+stroke="black"
+stroke-width="2"/>
+
+<text x="${x+62}" y="87">${r}Ω</text>
+
+`;
+
+x += 120;
+
+});
+
+elementos += `
+
+<line x1="${x}" y1="80" x2="${x+50}" y2="80"
+stroke="black" stroke-width="4"/>
+
+`;
+
+return `
+
+<div class="circuito-box">
+
+<p>
+<strong>Circuito ${id} - Série</strong><br><br>
+Calcule a resistência equivalente (Req)
+</p>
+
+<svg height="160" viewBox="0 0 900 160">
+
+<line x1="10" y1="80" x2="50" y2="80"
+stroke="black" stroke-width="4"/>
+
+${elementos}
+
+</svg>
+
+</div>
+
+`;
+
+}
+
+// ==============================
+// CIRCUITO PARALELO
+// ==============================
+
+function circuitoParalelo(id, resistores){
+
+let svgRes = "";
+let esp = 55;
+
+resistores.forEach((r,i)=>{
+
+let y = 60 + (i*esp);
+
+svgRes += `
+
+<line x1="120" y1="${y}" x2="260" y2="${y}"
+stroke="black" stroke-width="4"/>
+
+<rect x="260" y="${y-20}" width="120" height="40"
+fill="white"
+stroke="black"
+stroke-width="2"/>
+
+<text x="300" y="${y+6}">${r}Ω</text>
+
+<line x1="380" y1="${y}" x2="520" y2="${y}"
+stroke="black" stroke-width="4"/>
+
+`;
+
+});
+
+let altura = 120 + resistores.length*esp;
+
+return `
+
+<div class="circuito-box">
+
+<p>
+<strong>Circuito ${id} - Paralelo</strong><br><br>
+Calcule a resistência equivalente (Req)
+</p>
+
+<svg height="${altura}" viewBox="0 0 700 ${altura}">
+
+<line x1="120" y1="30"
+x2="120"
+y2="${altura-40}"
+stroke="black"
+stroke-width="5"/>
+
+<line x1="520" y1="30"
+x2="520"
+y2="${altura-40}"
+stroke="black"
+stroke-width="5"/>
+
+${svgRes}
+
+</svg>
+
+</div>
+
+`;
+
+}
+
+// ==============================
+// CIRCUITO MISTO MELHORADO
+// ==============================
+
+function circuitoMisto(id, quantidade){
+
+let svgRes = "";
+
+svgRes += `
+
+<!-- RESISTOR SÉRIE ESQUERDA -->
+
+<line x1="40" y1="220" x2="180" y2="220"
+stroke="black"
+stroke-width="5"/>
+
+<rect x="180" y="190"
+width="120"
+height="60"
+fill="white"
+stroke="black"
+stroke-width="2"/>
+
+<text x="215" y="228">10Ω</text>
+
+<line x1="300" y1="220" x2="380" y2="220"
+stroke="black"
+stroke-width="5"/>
+
+<!-- BARRAS PARALELAS -->
+
+<line x1="380" y1="40"
+x2="380"
+y2="400"
+stroke="black"
+stroke-width="6"/>
+
+<line x1="760" y1="40"
+x2="760"
+y2="400"
+stroke="black"
+stroke-width="6"/>
+
+`;
+
+let espacamento = 38;
+
+for(let i=0;i<quantidade;i++){
+
+let y = 70 + (i*espacamento);
+
+svgRes += `
+
+<line x1="380" y1="${y}"
+x2="500" y2="${y}"
+stroke="black"
+stroke-width="4"/>
+
+<rect x="500"
+y="${y-18}"
+width="140"
+height="36"
+fill="white"
+stroke="black"
+stroke-width="2"/>
+
+<text x="548" y="${y+6}">
+${(i+2)*2}Ω
+</text>
+
+<line x1="640" y1="${y}"
+x2="760" y2="${y}"
+stroke="black"
+stroke-width="4"/>
+
+`;
+
+}
+
+svgRes += `
+
+<!-- RESISTOR SÉRIE DIREITA -->
+
+<line x1="760" y1="220"
+x2="880" y2="220"
+stroke="black"
+stroke-width="5"/>
+
+<rect x="880" y="190"
+width="120"
+height="60"
+fill="white"
+stroke="black"
+stroke-width="2"/>
+
+<text x="915" y="228">20Ω</text>
+
+<line x1="1000" y1="220"
+x2="1080" y2="220"
+stroke="black"
+stroke-width="5"/>
+
+`;
+
+return `
+
+<div class="circuito-box">
+
+<p>
+<strong>Circuito ${id} - Misto</strong><br><br>
+Associação série e paralelo
+</p>
+
+<svg height="450" viewBox="0 0 1120 450">
+
+${svgRes}
+
+</svg>
+
+</div>
+
+`;
+
+}
+
+// ==============================
+// ADICIONAR CIRCUITOS
+// ==============================
+
+for(let i=0;i<5;i++){
+
+circuitosDiv.innerHTML += circuitoSerie(
+i+1,
+[4,4,4,4,4]
+);
+
+}
+
+circuitosDiv.innerHTML += circuitoParalelo(6,[10,10,10,10]);
+
+circuitosDiv.innerHTML += circuitoParalelo(7,[5,15]);
+
+circuitosDiv.innerHTML += circuitoParalelo(8,[2,4,6,8,10,12,14]);
+
+circuitosDiv.innerHTML += circuitoParalelo(9,[3,6,9,12,15,18,21,24]);
+
+circuitosDiv.innerHTML += circuitoParalelo(10,[5,5,10,10,15]);
+
+circuitosDiv.innerHTML += circuitoMisto(11,7);
+
+circuitosDiv.innerHTML += circuitoMisto(12,9);
+
+circuitosDiv.innerHTML += circuitoMisto(13,12);
+
+</script>
+
+</body>
+</html>
